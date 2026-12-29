@@ -53,7 +53,7 @@ function draw(){
  if(!oda)return show('kod','<h1>Iago’yu Yen</h1><p>Tahtadaki dört haneli kodu yazın.</p><input id="kod" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Oda kodu"><button class="git" id="gir">Katıl</button>');
  if(!d){$('birak').hidden=true;return show('bekle','<h1>Iago’yu Yen</h1><p>Bağlanıyor…</p>')}
  const sy=d.yer||{},a=d.asama||0;
- if(yer&&sy[yer]!==id&&!busy){yer='';set('iago-yer-'+oda,null)}
+ if(yer&&sy[yer]!==id&&!busy){yer='';set('iago-yer-'+oda,null);$('ad').className='';$('adt').textContent='Jüri'}
  $('birak').hidden=!yer||a>0||!!d.oy1?.[yer];
  if(!yer)return show('yer'+YER.map(y=>sy[y]?1:0).join(''),`<h2>Yerinizi seçin</h2><div class="g">${['v1','k1','v2','k2','v3','k3'].map(y=>`<button class="y ${y[0]}" data-y="${y}" ${sy[y]?'disabled':''}>${ad(y)}${sy[y]?'<br><small>dolu</small>':''}</button>`).join('')}</div>`);
  const o1=d.oy1?.[yer],o2=d.oy2?.[yer];
