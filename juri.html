@@ -35,7 +35,7 @@ input{background:var(--moon);color:var(--deep);font-size:40px;text-align:center;
 <footer id="msg"></footer>
 <script>
 {
-const DB='';
+const DB='https://iago-oyun-default-rtdb.europe-west1.firebasedatabase.app';
 const $=i=>document.getElementById(i),SUS=[['Othello','Onu kendi elleriyle öldürdü.'],['Iago','Her şeyi planladı, herkese yalan söyledi.'],['Brabantio','Othello’yu “seni de aldatır” diye uyardı.'],['Toplum','Othello’yu kullandı ama hiç kendinden saymadı.']];
 const YER=['v1','v2','v3','k1','k2','k3'],ad=y=>(y[0]=='v'?'Venedik ':'Kıbrıs ')+y[1];
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
