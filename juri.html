@@ -58,7 +58,8 @@ function draw(){
  const o1=d.oy1?.[yer],o2=d.oy2?.[yer];
  if(a==1||a==2){const o=a==1?o1:o2;return show('oy'+a+o,`<h2>${a==1?'Desdemona’nın ölümünden en çok kim sorumlu?':'Aynı soru: en çok kim sorumlu?'}</h2>${SUS.map((s,i)=>`<button class="o" data-o="${i+1}" aria-pressed="${o==i+1}"><i>${i+1}</i><span>${s[0]}</span><small>${s[1]}</small></button>`).join('')}<p>${o?'Oyunuz alındı. Oylama kapanana kadar değiştirebilirsiniz.':'Birine dokunun. Telefonunuzu kimseye göstermeyin.'}</p>`)}
  if(a==3&&(o1||o2))return show('son'+o1+o2,`<div class="res"><p>İlk oyunuz: <b>${o1?SUS[o1-1][0]:'yok'}</b></p><p>Son oyunuz: <b>${o2?SUS[o2-1][0]:'yok'}</b></p>${o1&&o2?`<h1>${o1==o2?'Fikriniz aynı kaldı.':'Fikrinizi değiştirdiniz.'}</h1>`:''}</div>`);
- show('hazir'+(o1?1:0),`<h1>${o1?'İlk oyunuz saklandı.':'Hazırsınız.'}</h1><p>${o1?'Oyunun sonunda yeniden oy vereceksiniz.':'Oylama başlayınca seçenekler burada çıkacak.'} Şimdi tahtaya bakın, sayfayı kapatmayın.</p>`);
+ const [h,t]=o2?['Son oyunuz alındı.','Sonuçlar birazdan tahtada açılacak.']:o1?['İlk oyunuz saklandı.','Oyunun sonunda yeniden oy vereceksiniz.']:['Hazırsınız.','Oylama başlayınca seçenekler burada çıkacak.'];
+ show('hazir'+h,`<h1>${h}</h1><p>${t} Şimdi tahtaya bakın, sayfayı kapatmayın.</p>`);
 }
 async function poll(){
  if(!DB||!oda||busy||document.hidden)return;busy=true;const o=oda;
