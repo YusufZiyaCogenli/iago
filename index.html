@@ -2463,9 +2463,9 @@ const Q={
 };
 const FACTS=['Ordunun komutanı','Kraliyet soyundan','Devlet başkanı ona güveniyor','Sofranızın sürekli konuğu'];
 const TRAIL=[['Sokak','Iago bağırıyor.','“an old black ram”','1.1'],['Aile','Brabantio tekrarlıyor.','“such a thing as thou”','1.2'],['Devlet','Dük kibarlaştırıyor.','“far more fair than black”','1.3'],['Kendi zihni','Othello inanıyor.','“black as mine own face”','3.3']];
-const SC=['title','rules','vote1','suitor','pass','q1','q2','q3','lie','trail','mirror','vote2','fark','end','ask'];
+const SC=['title','rules','vote1','suitor','pass','q1','q2','q3','lie','trail','mirror','vote2','fark','end','kim','ask'];
 const MAX={suitor:5,trail:4,mirror:1};const mx=c=>c=='fark'?voters().length:MAX[c]||0;
-const blank=()=>({s:0,k:0,sc:[0,0,0],v1:-1,v2:-1,q:null,t0:0,bz:0,man:false,o1:null,o2:null,ver:5});
+const blank=()=>({s:0,k:0,sc:[0,0,0],v1:-1,v2:-1,q:null,t0:0,bz:0,man:false,o1:null,o2:null,ver:6});
 let st=blank(),hist=[],mute=false,ac=null,tick=null,left=0;
 const newQ=()=>({turn:-1,tried:[],wrong:[],done:false,by:-1});
 const cur=()=>SC[st.s];
@@ -2526,7 +2526,7 @@ const snd={
 function enter(){const c=cur(),[a,b,i]=st.sc;if(c=='rules')snd.gavel(3);else if(c=='vote1'||c=='vote2')snd.gavel(2);else if(c=='end')i>=Math.max(a,b)?snd.lose():snd.win();else if(c=='ask')snd.toll();else snd.card()}
 
 /* state */
-function save(){try{sessionStorage.setItem('iago-5',JSON.stringify({st,hist:hist.slice(-40)}))}catch{}}
+function save(){try{sessionStorage.setItem('iago-6',JSON.stringify({st,hist:hist.slice(-40)}))}catch{}}
 const push=()=>{hist.push(JSON.stringify(st))};
 function stop(){clearInterval(tick);tick=null}
 function point(i){st.sc[i]++;const e=$(['ta','tb','ti'][i]);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
@@ -2609,7 +2609,8 @@ const V={
  vote2:()=>voteView('Aynı soru: en çok kim sorumlu?',st.v2,st.v2<0?`<p>Artık kanıtları gördünüz. <b>Parmaklarınızı yeniden kaldırın.</b></p>`:`<div class="found"><h3>${st.v1==st.v2?`Jürinin kararı değişmedi: ${SUS[st.v2][0]}`:`Jüri fikrini değiştirdi. Önce ${SUS[st.v1][0]}, şimdi ${SUS[st.v2][0]}.`}</h3><p>Irkçılık bu trajediyi açıklar ama cinayeti mazur göstermez.</p></div>`),
  fark:()=>{const V=voters(),done=st.k>=V.length,both=V.filter(y=>st.o1?.[y]&&st.o2?.[y]),ch=both.filter(y=>st.o1[y]!=st.o2[y]).length,nm=n=>n?SUS[n-1][0]:'yok';return `<h2>Kim fikrini değiştirdi?</h2><div class="g3 fk">${V.map((y,i)=>i<st.k?`<div class="card ${y[0]=='v'?'a':'b'}${i==st.k-1?' new':''}"><p><b>${yad(y)}</b></p><h3 class="was">Önce ${nm(st.o1?.[y])}</h3><h3>${st.o1?.[y]&&st.o1[y]==st.o2?.[y]?'Aynı kaldı':'Şimdi '+nm(st.o2?.[y])}</h3></div>`:`<div class="card shut ${y[0]}">${yad(y)}</div>`).join('')}</div>${done?`<div class="found"><h3>${both.length?(ch?`${both.length} jüriden ${ch} tanesi fikrini değiştirdi.`:'Kimse fikrini değiştirmedi.'):'Oylar açıldı.'}</h3><p>Irkçılık bu trajediyi açıklar ama cinayeti mazur göstermez.</p></div>`:''}`},
  end:()=>{const[a,b,i]=st.sc,m=Math.max(a,b);const h=i>m?'Iago kazandı':i==m?'Iago berabere kurtuldu':a==b?'İki takım da Iago’yu yendi':`${TEAM[a>b?0:1]} Iago’yu yendi`;const p=i>=m?'Oyunda da böyle başarıyor: kimse zamanında fark etmiyor.':'Toplumun duymak istemediğini siz duydunuz.';return`<h2 style="font-size:clamp(40px,7vw,130px)">${h}</h2><div class="g3"><div class="card a"><h2>${a}</h2><p><b>Venedik</b></p></div><div class="card b"><h2>${b}</h2><p><b>Kıbrıs</b></p></div><div class="card hot"><h2>${i}</h2><p><b>Iago</b></p></div></div><p>${p}</p>`},
- ask:()=>`<h2 style="font-size:clamp(38px,6.4vw,120px)">Irkçı bir oyun mu, ırkçılığı anlatan bir oyun mu?</h2><p style="max-width:44em">Oyuncu Hugh Quarshie 1998’de, bu rolün ırkçı kalıpları doğruymuş gibi gösterebileceği konusunda uyardı. 2015’te ise Royal Shakespeare Company’de Othello’yu kendisi oynadı.</p><p class="note" style="font-size:max(14px,.72em)">Oyun metni: Project Gutenberg, Othello. Hugh Quarshie, Second Thoughts about Othello. RSC yapımı, yönetmen Iqbal Khan, 2015.</p>`
+ kim:()=>`<h2>Hugh Quarshie kimdir?</h2><p style="max-width:48em">Gana doğumlu Britanyalı oyuncu. Üç yaşında ailesiyle Birleşik Krallık’a göçtü, Oxford’da okudu. Star Wars’ta Kaptan Panaka’yı, BBC dizisi Holby City’de Ric Griffin’i oynadı. 1981’den beri Royal Shakespeare Company’de (RSC).</p><div class="g3 low"><div class="card a"><h2>1998</h2><p>Othello’yu belki de siyah bir oyuncunun oynamaması gerektiğini yazdı.</p></div><div class="card lit"><h2>Neden?</h2><p>Rol, ırkçı kalıpları doğruymuş gibi gösterebilirdi. Yasak değil, iyi düşünülmesini istedi.</p></div><div class="card b"><h2>2015</h2><p>RSC’de Othello’yu kendisi oynadı. Iago da RSC’de ilk kez siyahtı: Lucian Msamati.</p></div></div>`,
+ ask:()=>`<h2 style="font-size:clamp(38px,6.4vw,120px)">Irkçı bir oyun mu, ırkçılığı anlatan bir oyun mu?</h2><p>Hugh Quarshie’nin de yıllarca sorduğu soru. Karar sizin.</p><p class="note" style="font-size:max(14px,.72em)">Oyun metni: Project Gutenberg, Othello. Hugh Quarshie, Second Thoughts about Othello. RSC yapımı, yönetmen Iqbal Khan, 2015.</p>`
 };
 function draw(){
  const c=cur(),q=st.q;
@@ -2739,9 +2740,15 @@ const LINES=[
  ['Hâkim','Ve sonuç! Kazananı alkışlayalım.','Coşkulu, sınıfı alkışa sen başlat. Iago kazandıysa şaşkın ol.'],
  ['Iago','Güzel oyundu. Yine görüşürüz.','Kazandıysan zafer dolu, kaybettiysen kibarca bozulmuş.'],
  [D,'Alkış bitince İleri.',T]]],
-['Son soru','35 saniye','Sınıfı düşündüren bir soruyla uğurlamak.',[
- [D,'“Irkçı bir oyun mu, ırkçılığı anlatan bir oyun mu?” yazar. Dördünüz yan yana durun.',E],
- ['Brabantio','Oyuncu Hugh Quarshie yıllar önce bir uyarıda bulundu: Othello rolü, ırkçı kalıpları doğruymuş gibi gösterebilir. 2015’te ise o rolü kendisi oynadı.','Artık karakter değilsin. Doğal, kendi sesinle.'],
+['Hugh Quarshie kimdir?','40 saniye','Bir oyuncunun Othello rolüyle hesaplaşmasını anlatıp son soruya geçmek.',[
+ [D,'“Hugh Quarshie kimdir?” ekranı açılır. Dördünüz yan yana durun, artık rolde değilsiniz.',E],
+ [D,'Yaklaşık okunuşlar: Hugh Quarshie “Hyu Kuarşi”, Lucian Msamati “Luşın Msamati”.',N],
+ ['Brabantio','Size gerçek birini tanıtmak istiyorum: Hugh Quarshie. Gana’da doğdu, Britanya’da büyüdü. Onu Star Wars’tan tanıyor olabilirsiniz, ama asıl evi Shakespeare sahnesi. 1998’de çok tartışılan bir şey yazdı: Belki de Othello’yu siyah bir oyuncu oynamamalı.','Artık karakter değilsin. Doğal, kendi sesinle. Son cümleden önce kısa bir ara ver.'],
+ ['Othello','Çünkü bir korkusu vardı. Siyah bir oyuncu bu kıskanç, öfkeli adamı oynarsa, seyirci “demek ki gerçekten böyleler” diyebilir. Rolü yasaklamak istemedi. Sadece bu rolü kabul etmeden önce iyi düşünülmesini istedi.','Sakin ve içten. Bu kaygıyı anladığını belli et.'],
+ ['Iago','Yıllar sonra, 2015’te, o rolü kendisi oynadı. Üstelik karşısındaki Iago da siyahtı: Lucian Msamati. Royal Shakespeare Company’de bu bir ilkti.','Sen de rolden çık. Şaşırtıcı bir haber verir gibi.'],
+ [D,'İleri.',T]]],
+['Son soru','20 saniye','Sınıfı düşündüren bir soruyla uğurlamak.',[
+ [D,'“Irkçı bir oyun mu, ırkçılığı anlatan bir oyun mu?” yazar.',E],
  ['Hâkim','Son kararı size bırakıyoruz. Shakespeare ırkçı bir oyun mu yazdı, yoksa ırkçılığı anlatan bir oyun mu? (dur) Mahkeme kapanmıştır. (tokmak) Teşekkür ederiz.','Yavaş ve samimi. Sorudan sonra üç saniye bekle, sonra gülümse.']]]];
 let who='Tümü';
 function drawScript(){
@@ -2776,7 +2783,7 @@ document.addEventListener('keydown',e=>{
 for(const t of ['pointerdown','keydown'])addEventListener(t,()=>{wake();music(theme())},true);
 loop('court').then(()=>loop('vote')).catch(()=>{});
 addEventListener('hashchange',route);
-function boot(d){if(DB)try{net.room=sessionStorage.getItem('iago-oda')}catch{}let s=d?.st?d:null;if(!s)try{s=JSON.parse(sessionStorage.getItem('iago-5'))}catch{}if(s?.st?.ver==5&&SC[s.st.s]){st=s.st;hist=s.hist||[]}draw();route()}
+function boot(d){if(DB)try{net.room=sessionStorage.getItem('iago-oda')}catch{}let s=d?.st?d:null;if(!s)try{s=JSON.parse(sessionStorage.getItem('iago-6'))}catch{}if(s?.st?.ver==6&&SC[s.st.s]){st=s.st;hist=s.hist||[]}draw();route()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,hist:hist.slice(-40)}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 if(DB){net.poll();setInterval(()=>net.poll(),1200)}
