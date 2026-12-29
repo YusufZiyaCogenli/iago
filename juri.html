@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Iago’yu Yen, jüri</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Public+Sans:wght@400..700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#0c2b33;--deep:#071d23;--wall:#23616b;--moon:#f5eedb;--gold:#f4c95d;--water:#8fd6e8;--red:#cf3336}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:linear-gradient(#081f27,#124650);background-color:var(--night);color:var(--moon);font:18px/1.4 'Public Sans',Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+h1,h2{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.12;margin:0}h1{font-size:44px}h2{font-size:28px}p{margin:0}
+button,input{font:inherit;color:inherit;border:0;border-radius:10px;min-height:48px}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:4px solid var(--moon);outline-offset:3px}
+[hidden]{display:none!important}
+#ad{padding:12px 16px;font-weight:700;color:var(--deep);background:var(--moon);display:flex;justify-content:space-between;align-items:center;gap:12px}
+#ad.v{background:var(--gold)}#ad.k{background:var(--water)}
+#ad button{background:#0002;padding:0 12px;min-height:44px;font-size:15px}
+main{padding:20px 16px;display:flex;flex-direction:column;justify-content:safe center;gap:16px;overflow-y:auto;max-width:560px;width:100%;margin:auto;height:100%}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.y{font:400 24px/1.2 'Young Serif',Georgia,serif;color:var(--deep);min-height:84px}.y.v{background:var(--gold)}.y.k{background:var(--water)}.y:disabled{opacity:.3;cursor:default}
+.o{background:var(--wall);text-align:left;padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;align-items:center;font-weight:700;font-size:21px}
+.o i{font:400 40px/1 'Young Serif',Georgia,serif;color:var(--gold);grid-row:span 2}.o small{font-size:15px;font-weight:400;line-height:1.3}
+.o[aria-pressed=true]{background:var(--moon);color:var(--deep);box-shadow:0 0 0 5px var(--gold)}.o[aria-pressed=true] i{color:var(--red)}
+input{background:var(--moon);color:var(--deep);font-size:40px;text-align:center;letter-spacing:.2em;width:100%;padding:8px}
+.git{background:var(--red);color:#fff;font-weight:700}
+.res{background:var(--red);border-radius:12px;padding:20px;display:grid;gap:8px}.res h1{font-size:36px}
+#msg{padding:10px 16px 18px;text-align:center;min-height:52px;font-size:16px}
+#msg.bad{background:var(--red);color:#fff}
+</style>
+</head>
+<body>
+<header id="ad"><span id="adt">Jüri</span><button id="birak" hidden>Yer değiştir</button></header>
+<main id="m" aria-live="polite"><h1>Iago’yu Yen</h1><p>Bağlanıyor…</p></main>
+<footer id="msg"></footer>
+<script>
+{
+const DB='';
+const $=i=>document.getElementById(i),SUS=[['Othello','Onu kendi elleriyle öldürdü.'],['Iago','Her şeyi planladı, herkese yalan söyledi.'],['Brabantio','Othello’yu “seni de aldatır” diye uyardı.'],['Toplum','Othello’yu kullandı ama hiç kendinden saymadı.']];
+const YER=['v1','v2','v3','k1','k2','k3'],ad=y=>(y[0]=='v'?'Venedik ':'Kıbrıs ')+y[1];
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
+let id=get('iago-id');if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);set('iago-id',id)}
+let oda='',yer='',d=null,shown='',fail=0,busy=false,warn='';
+const url=p=>`${DB}/oda/${oda}${p}.json`;
+async function req(p,o={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);try{const r=await fetch(url(p),{...o,signal:c.signal,cache:'no-store'});if(!r.ok)throw Object.assign(new Error(r.status),{status:r.status});return await r.json()}finally{clearTimeout(t)}}
+const put=(p,v)=>req(p,{method:'PUT',body:JSON.stringify(v)});
+function note(){const e=$('msg');e.className=fail>2?'bad':'';e.textContent=fail>2?'Bağlantı koptu. İnternetinizi kontrol edin, sayfa kendiliğinden yeniden dener.':warn}
+function show(key,html){if(key==shown)return;shown=key;$('m').innerHTML=html;$('m').scrollTop=0}
+function draw(){
+ $('ad').className=yer?yer[0]:'';$('adt').textContent=yer?ad(yer):'Jüri';note();
+ if(!DB)return show('nodb','<h1>Iago’yu Yen</h1><p>Telefonla oylama henüz bağlanmadı.</p>');
+ if(!oda)return show('kod','<h1>Iago’yu Yen</h1><p>Tahtadaki dört haneli kodu yazın.</p><input id="kod" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Oda kodu"><button class="git" id="gir">Katıl</button>');
+ if(!d){$('birak').hidden=true;return show('bekle','<h1>Iago’yu Yen</h1><p>Bağlanıyor…</p>')}
+ const sy=d.yer||{},a=d.asama||0;
+ if(yer&&sy[yer]!==id&&!busy){yer='';set('iago-yer-'+oda,null)}
+ $('birak').hidden=!yer||a>0||!!d.oy1?.[yer];
+ if(!yer)return show('yer'+YER.map(y=>sy[y]?1:0).join(''),`<h2>Yerinizi seçin</h2><div class="g">${['v1','k1','v2','k2','v3','k3'].map(y=>`<button class="y ${y[0]}" data-y="${y}" ${sy[y]?'disabled':''}>${ad(y)}${sy[y]?'<br><small>dolu</small>':''}</button>`).join('')}</div>`);
+ const o1=d.oy1?.[yer],o2=d.oy2?.[yer];
+ if(a==1||a==2){const o=a==1?o1:o2;return show('oy'+a+o,`<h2>${a==1?'Desdemona’nın ölümünden en çok kim sorumlu?':'Aynı soru: en çok kim sorumlu?'}</h2>${SUS.map((s,i)=>`<button class="o" data-o="${i+1}" aria-pressed="${o==i+1}"><i>${i+1}</i><span>${s[0]}</span><small>${s[1]}</small></button>`).join('')}<p>${o?'Oyunuz alındı. Oylama kapanana kadar değiştirebilirsiniz.':'Birine dokunun. Telefonunuzu kimseye göstermeyin.'}</p>`)}
+ if(a==3&&(o1||o2))return show('son'+o1+o2,`<div class="res"><p>İlk oyunuz: <b>${o1?SUS[o1-1][0]:'yok'}</b></p><p>Son oyunuz: <b>${o2?SUS[o2-1][0]:'yok'}</b></p>${o1&&o2?`<h1>${o1==o2?'Fikriniz aynı kaldı.':'Fikrinizi değiştirdiniz.'}</h1>`:''}</div>`);
+ show('hazir'+(o1?1:0),`<h1>${o1?'İlk oyunuz saklandı.':'Hazırsınız.'}</h1><p>${o1?'Oyunun sonunda yeniden oy vereceksiniz.':'Oylama başlayınca seçenekler burada çıkacak.'} Şimdi tahtaya bakın, sayfayı kapatmayın.</p>`);
+}
+async function poll(){
+ if(!DB||!oda||busy||document.hidden)return;busy=true;const o=oda;
+ try{const r=await req('');if(o==oda){if(r===null){warn='Bu kodla açık bir oda yok.';oda='';d=null;shown=''}else{d=r;fail=0}}}catch{fail++}
+ busy=false;draw();
+}
+function join(k){k=(k||'').replace(/\D/g,'');if(k.length!=4)return;oda=k;d=null;warn='';fail=0;yer=get('iago-yer-'+k)||'';draw();poll()}
+async function wait(){while(busy)await new Promise(r=>setTimeout(r,60));busy=true}
+async function take(y){await wait();try{await put('/yer/'+y,id);yer=y;set('iago-yer-'+oda,y);d={...d,yer:{...d.yer,[y]:id}};warn='';fail=0}catch(e){warn=e.status?'Bu yer az önce doldu, başka bir yer seçin.':'Gönderilemedi, yeniden deneyin.'}busy=false;draw();awake()}
+async function vote(n){await wait();const a=d.asama,k='oy'+a;try{await put(`/${k}/${yer}`,n);d={...d,[k]:{...d[k],[yer]:n}};warn='';fail=0;navigator.vibrate?.(40)}catch(e){warn=e.status?'Oylama kapandı.':'Oyunuz gitmedi, yeniden dokunun.'}busy=false;draw()}
+async function leave(){await wait();try{await req('/yer/'+yer,{method:'DELETE'});set('iago-yer-'+oda,null);const s={...d.yer};delete s[yer];d={...d,yer:s};yer=''}catch{warn='Olmadı, yeniden deneyin.'}busy=false;draw()}
+async function awake(){try{await navigator.wakeLock?.request('screen')}catch{}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.y)take(b.dataset.y);else if(b.dataset.o)vote(+b.dataset.o);else if(b.id=='gir')join($('kod').value);else if(b.id=='birak')leave()});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='kod')join(e.target.value)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){poll();if(yer)awake()}});
+addEventListener('hashchange',()=>join(location.hash.slice(1)));
+draw();join(location.hash.slice(1));
+const clk=setInterval(poll,1200);
+}
+</script>
+</body>
+</html>

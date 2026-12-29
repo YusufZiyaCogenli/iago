@@ -1,0 +1,32 @@
+{
+  "rules": {
+    "oda": {
+      "$oda": {
+        ".read": true,
+        ".validate": "$oda.matches(/^[0-9]{4}$/)",
+        "asama": {
+          ".write": true,
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3"
+        },
+        "yer": {
+          "$y": {
+            ".write": "!data.exists() || !newData.exists() || data.val() === newData.val()",
+            ".validate": "$y.matches(/^[vk][123]$/) && newData.isString() && newData.val().length < 40"
+          }
+        },
+        "oy1": {
+          "$y": {
+            ".write": "!newData.exists() || root.child('oda').child($oda).child('asama').val() === 1",
+            ".validate": "$y.matches(/^[vk][123]$/) && newData.isNumber() && newData.val() >= 1 && newData.val() <= 4"
+          }
+        },
+        "oy2": {
+          "$y": {
+            ".write": "!newData.exists() || root.child('oda').child($oda).child('asama').val() === 2",
+            ".validate": "$y.matches(/^[vk][123]$/) && newData.isNumber() && newData.val() >= 1 && newData.val() <= 4"
+          }
+        }
+      }
+    }
+  }
+}
