@@ -120,7 +120,7 @@ body:not(.play) #bar .g{display:none}
 </style>
 <footer id="bar">
 <button id="bk" class="g" data-do="back">Geri al</button><button id="rs" class="g" data-do="restart">Baştan başla</button>
-<button id="mu" data-do="mute" aria-pressed="false">Ses açık</button><button id="fs" data-do="full">Tam ekran</button>
+<button id="mu" data-do="mute" aria-pressed="false">Ses açık</button><button id="mz" data-do="music">Müzik açık</button><button id="tk" data-do="gavel" title="Klavyede G">Tokmak</button><button id="fs" data-do="full">Tam ekran</button>
 <span id="tm" class="g"></span><button id="ju" class="g" data-do="lobby" hidden>Jüri</button><button id="sk" class="g" data-do="skip" hidden>Soruyu atla</button><button id="nx" class="g" data-do="next">İleri</button>
 </footer>
 
@@ -2470,9 +2470,60 @@ let st=blank(),hist=[],mute=false,ac=null,tick=null,left=0;
 const newQ=()=>({turn:-1,tried:[],wrong:[],done:false,by:-1});
 const cur=()=>SC[st.s];
 
-/* sound */
-function tone(f,d,type='sine',v=.2,at=0){if(mute)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(type=='triangle')o.frequency.exponentialRampToValueAtTime(f/3,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
-const snd={gavel(){tone(190,.16,'triangle',.7);tone(190,.2,'triangle',.7,.28)},buzz(){tone(330,.2,'square',.12)},good(){[523,659,784].forEach((f,i)=>tone(f,.28,'sine',.25,i*.1))},bad(){tone(150,.45,'sawtooth',.16);tone(142,.45,'sawtooth',.16)},tick(){tone(880,.06,'square',.06)},card(){tone(440,.1,'sine',.15)}};
+/* sound: everything is synthesised here, no recordings */
+let master=null,hall=null,mus=null,musicOn=true,playing='',loops={};
+const HZ={A1:55,D2:73.42,E2:82.41,F2:87.31,G2:98,A2:110,Bb2:116.54,C3:130.81,Cs3:138.59,D3:146.83,E3:164.81,F3:174.61,G3:196,A3:220,Bb3:233.08,C4:261.63,Cs4:277.18,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,Bb4:466.16,D5:587.33,Eb5:622.25};
+const noiseBuf=(x,s)=>{const b=x.createBuffer(1,Math.ceil(x.sampleRate*s),x.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
+function room(x,out,wet){const c=x.createConvolver(),b=x.createBuffer(2,x.sampleRate*2.4,x.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3.2)}c.buffer=b;const i=x.createGain(),w=x.createGain();w.gain.value=wet;i.connect(out);i.connect(c).connect(w).connect(out);return i}
+function env(x,out,t,v,a,h,r){const g=x.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+a+h);g.gain.exponentialRampToValueAtTime(.0001,t+a+h+r);g.connect(out);return g}
+function osc(x,to,type,f,t,e,f2){const o=x.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,e);o.connect(to);o.start(t);o.stop(e+.05);return o}
+const organ=(x,o,f,t,d,v)=>[[1,.6],[2,.3],[3,.13],[4,.07]].forEach(([m,k])=>osc(x,env(x,o,t,v*k,.3,Math.max(.05,d-.4),.7),'sine',f*m,t,t+d+.7));
+const harp=(x,o,f,t,v)=>{const l=x.createBiquadFilter();l.type='lowpass';l.frequency.setValueAtTime(4200,t);l.frequency.exponentialRampToValueAtTime(900,t+.8);l.connect(env(x,o,t,v,.004,.01,1.2));osc(x,l,'sawtooth',f,t,t+1.2);osc(x,l,'square',f*2.002,t,t+1.2)};
+const strings=(x,o,f,t,d,v)=>{const l=x.createBiquadFilter();l.type='lowpass';l.frequency.value=900;l.connect(env(x,o,t,v,1.2,Math.max(.1,d-2),1.6));osc(x,l,'sawtooth',f*.997,t,t+d+1);osc(x,l,'sawtooth',f*1.003,t,t+d+1)};
+const timp=(x,o,f,t,v)=>{osc(x,env(x,o,t,v,.004,.02,1.1),'sine',f*1.35,t,t+.12,f);osc(x,env(x,o,t+.02,v,.01,.05,1.2),'sine',f,t+.02,t+1.2);knock(x,o,t,160,v*.4,.06)};
+function knock(x,o,t,f,v,d){const s=x.createBufferSource(),b=x.createBiquadFilter();s.buffer=noiseBuf(x,.12);b.type='bandpass';b.frequency.value=f;b.Q.value=1.1;s.connect(b).connect(env(x,o,t,v,.001,.002,d));s.start(t);s.stop(t+.12)}
+const wood=(x,o,t,f,v)=>{osc(x,env(x,o,t,v,.001,.004,.07),'sine',f,t,t+.08);knock(x,o,t,f*1.6,v*.5,.03)};
+const gavel1=(x,o,t,v)=>{knock(x,o,t,1100,v*1.5,.05);osc(x,env(x,o,t,v,.001,.01,.16),'sine',260,t,t+.17,150);osc(x,env(x,o,t,v*.5,.001,.006,.07),'triangle',640,t,t+.09)};
+const bell=(x,o,f,t,v)=>[[1,1,3.4],[2.01,.5,2.4],[2.76,.32,1.7],[4.1,.16,1]].forEach(([m,k,r])=>osc(x,env(x,o,t,v*k,.004,.01,r),'sine',f*m,t,t+r));
+
+/* looping pieces: the echo after the last bar is folded back onto the first, so the loop has no seam */
+const PIECE={
+ court:{len:32,vol:.5,play(x,o,s){
+  const bars=[['D2','D3','F3','A3'],['Bb2','D3','F3','Bb3'],['G2','D3','G3','Bb3'],['A2','E3','A3','Cs4'],['D2','D3','F3','A3'],['F2','C3','F3','A3'],['G2','D3','G3','Bb3'],['A2','Cs3','E3','A3']];
+  const up=[['D4','F4','A4','F4'],['D4','F4','Bb4','F4'],['D4','G4','Bb4','G4'],['Cs4','E4','A4','E4'],['F4','A4','D5','A4'],['C4','F4','A4','F4'],['Bb3','D4','G4','D4'],['A3','Cs4','E4','Cs4']];
+  bars.forEach((b,i)=>{const t=s+i*4;b.forEach((n,j)=>organ(x,o,HZ[n],t,4,j?.05:.1));[0,1,2,3,2,1,2,3].forEach((k,j)=>harp(x,o,HZ[up[i][k]],t+j*.5,j%4?.022:.032));timp(x,o,HZ.D2,t,.2);timp(x,o,HZ.A1,t+3,.1);timp(x,o,HZ.A1,t+3.5,.13)})}},
+ vote:{len:16,vol:.55,play(x,o,s){
+  for(let i=0;i<4;i++){const t=s+i*4;strings(x,o,HZ.D2,t,4.4,.07);strings(x,o,HZ.A2,t,4.4,.04);strings(x,o,i%2?HZ.Eb5:HZ.D5,t,4,.008);strings(x,o,i==3?HZ.Bb3:HZ.A3,t,4,.02)}
+  for(let i=0;i<16;i++){timp(x,o,50,s+i,.16);timp(x,o,46,s+i+.28,.1);wood(x,o,s+i+.5,i%2?900:1150,.045)}}}
+};
+async function render(k){const R=32000,p=PIECE[k],L=p.len*R,x=new OfflineAudioContext(2,L+R*3,R),o=room(x,x.destination,.32);p.play(x,o,0);const full=await x.startRendering(),b=new AudioBuffer({numberOfChannels:2,length:L,sampleRate:R});for(let c=0;c<2;c++){const d=full.getChannelData(c),e=d.slice(0,L);for(let i=L;i<d.length;i++)e[i-L]+=d[i];b.copyToChannel(e,c)}return b}
+const loop=k=>loops[k]??=render(k);
+
+function wake(){if(!ac){ac=new AudioContext();const c=ac.createDynamicsCompressor();c.threshold.value=-10;c.ratio.value=6;master=ac.createGain();master.gain.value=mute?0:.9;master.connect(c).connect(ac.destination);hall=room(ac,master,.3)}if(ac.state!='running')ac.resume().catch(()=>{})}
+function fade(m,to,s){const g=m.g.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(to,t+s)}
+async function music(k){
+ if(!musicOn)k='';if(k==playing||!ac)return;playing=k;
+ if(mus){const m=mus;mus=null;fade(m,0,1.6);setTimeout(()=>{try{m.s.stop()}catch{}},1800)}
+ if(!k)return;const b=await loop(k);if(playing!=k||mus)return;
+ const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g).connect(master);s.start();mus={s,g};fade(mus,PIECE[k].vol,k=='court'?2.5:1.2);
+}
+/* music plays only where nobody has to speak over it for long */
+const theme=()=>{const c=cur();return c=='title'?'court':(c=='vote1'&&(isLive()||st.v1<0))||(c=='vote2'&&(isLive()||st.v2<0))?'vote':''};
+const at=(f)=>{try{wake();f(ac,hall,ac.currentTime+.02)}catch{}};
+const snd={
+ gavel(n=1){at((x,o,t)=>{for(let i=0;i<n;i++)gavel1(x,o,t+i*.62,i==n-1?.62:.5)})},
+ buzz(){at((x,o,t)=>{bell(x,o,660,t,.16)})},
+ good(){at((x,o,t)=>[HZ.D4,HZ.F4*1.0595,HZ.A4,HZ.D5].forEach((f,i)=>{harp(x,o,f,t+i*.09,.12);organ(x,o,f,t+i*.09,.7,.06)}))},
+ bad(){at((x,o,t)=>{timp(x,o,HZ.D2,t,.45);strings(x,o,HZ.D2,t,1,.1);organ(x,o,HZ.D3,t,.8,.12);organ(x,o,HZ.D3*1.0595,t,.8,.12)})},
+ tick(){at((x,o,t)=>wood(x,o,t,1100,.22))},
+ card(){at((x,o,t)=>wood(x,o,t,420,.25))},
+ sting(){at((x,o,t)=>{timp(x,o,HZ.A1,t,.7);[HZ.D2,HZ.A2,HZ.Bb2,HZ.E3].forEach(f=>organ(x,o,f,t,2,.13));timp(x,o,HZ.A1,t+.5,.5)})},
+ toll(){at((x,o,t)=>bell(x,o,HZ.D3,t,.4))},
+ win(){at((x,o,t)=>{[[HZ.D3,HZ.A3,HZ.D4],[HZ.G3,HZ.D4,HZ.G4],[HZ.A3,HZ.E4,HZ.A4],[HZ.D3,HZ.A3,HZ.D4*1.2599,HZ.D5]].forEach((c,i)=>{const d=i==3?2.4:.55;c.forEach(f=>organ(x,o,f,t+i*.55,d,.13));timp(x,o,i%2?HZ.A1:HZ.D2,t+i*.55,.4)});gavel1(x,o,t+3.6,.5)})},
+ lose(){at((x,o,t)=>{[[HZ.D3,HZ.F3,HZ.A3],[HZ.C3,HZ.E3,HZ.G3],[HZ.Bb2,HZ.D3,HZ.F3],[HZ.A2,HZ.Cs3,HZ.E3,HZ.Bb3]].forEach((c,i)=>{c.forEach(f=>organ(x,o,f,t+i*.6,i==3?2.6:.6,.13));timp(x,o,HZ.D2,t+i*.6,.35)})})}
+};
+/* what a new scene sounds like */
+function enter(){const c=cur(),[a,b,i]=st.sc;if(c=='rules')snd.gavel(3);else if(c=='vote1'||c=='vote2')snd.gavel(2);else if(c=='end')i>=Math.max(a,b)?snd.lose():snd.win();else if(c=='ask')snd.toll();else snd.card()}
 
 /* state */
 function save(){try{sessionStorage.setItem('iago-5',JSON.stringify({st,hist:hist.slice(-40)}))}catch{}}
@@ -2487,8 +2538,8 @@ function next(){
  if((c=='vote1'&&st.v1<0)||(c=='vote2'&&st.v2<0)||c=='ask')return;
  push();
  if(q&&!q.done){q.done=true;point(2);snd.bad()}
- else if(st.k<mx(c)){st.k++;c=='suitor'&&st.k==5?snd.bad():snd.card()}
- else{go();cur()=='rules'||cur()=='vote2'?snd.gavel():snd.card()}
+ else if(st.k<mx(c)){st.k++;c=='suitor'&&st.k==5?snd.sting():c=='mirror'?snd.toll():snd.card()}
+ else{go();enter()}
  draw();
 }
 function skip(){const q=st.q;if(!q||q.done||q.turn>=0||q.tried.length)return;push();go();snd.card();draw()}
@@ -2567,7 +2618,7 @@ function draw(){
  $('nx').hidden=c=='ask';$('sk').hidden=!(q&&!q.done&&q.turn<0&&!q.tried.length);$('nx').disabled=(q&&q.turn>=0)||(c=='vote1'&&st.v1<0)||(c=='vote2'&&st.v2<0);$('ju').hidden=!DB||!st.s;
  $('nx').textContent=q&&!q.done&&q.turn<0?(q.tried.length?'Cevabı aç':'Bilen yok: cevabı aç'):c=='mirror'&&st.k<1?'Devamını aç':st.k<mx(c)?'Kart aç':'İleri';
  if(q&&q.turn>=0)startClock();else stop();
- paintLive();net.phase();save();clock();
+ music(theme());paintLive();net.phase();save();clock();
 }
 let endT=0;function clock(){if(!st.t0){$('tm').textContent='';return}const s=Math.min(5999,Math.floor(((cur()=='ask'?endT||=Date.now():(endT=0,Date.now()))-st.t0)/1000));$('tm').textContent=`Adım ${st.s+1}, süre ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
 const clk=setInterval(clock,1000);
@@ -2584,8 +2635,10 @@ const E='Ekranda',T='Tıkla',S='Sınıf',N='Not';
 const LINES=[
 ['Açılış','30 saniye','Sınıfı mahkemeye sokmak.',[
  [D,'Sunumdan önce “Jürileri bağla”ya basın. Altı jüri QR kodu okutup yerini seçsin, altı kutu da renklenince “Oyuna dön” deyin.',N],
+ [D,'Sayfaya bir kez tıklayınca bekleme müziği başlar. Hâkim konuşmaya başlarken klavyeden M ile kapatın, konuşma bitince M ile yeniden açın.',T],
  [D,'Açılış resmi durur. Hâkim ayakta, diğer üçü yan yana oturur.',E],
- ['Hâkim','Ayağa kalkın! (iki saniye bekle) Teşekkürler, oturabilirsiniz.','Otoriter, yüksek sesle. Sonra hafif bir gülümseme.'],
+ [D,'Tokmak sesi için klavyede G tuşu. İstediğiniz an kullanabilirsiniz: salon gürültülüyse, sözü keserken, kapanışta.',N],
+ ['Hâkim','(tokmak) Ayağa kalkın! (iki saniye bekle) Teşekkürler, oturabilirsiniz.','Otoriter, yüksek sesle. Sonra hafif bir gülümseme.'],
  ['Hâkim','Bu gece genç bir Venedikli kadın öldü. Adı Desdemona. Onu öldüren kişi kocası, General Othello. Bunu kimse inkâr etmiyor. Ama bu adam karısını seviyordu. Peki ne oldu da bu hâle geldi?','Ağır ve ciddi, bir haber verir gibi. Son soruda sesini alçalt.'],
  [D,'Bu konuşma bitince “Duruşmayı başlat”.',T]]],
 ['Oyunun anlatımı','45 saniye','Sınıfa kuralları anlatmak. Parola henüz söylenmez, 5. adımda açılacak.',[
@@ -2689,7 +2742,7 @@ const LINES=[
 ['Son soru','35 saniye','Sınıfı düşündüren bir soruyla uğurlamak.',[
  [D,'“Irkçı bir oyun mu, ırkçılığı anlatan bir oyun mu?” yazar. Dördünüz yan yana durun.',E],
  ['Brabantio','Oyuncu Hugh Quarshie yıllar önce bir uyarıda bulundu: Othello rolü, ırkçı kalıpları doğruymuş gibi gösterebilir. 2015’te ise o rolü kendisi oynadı.','Artık karakter değilsin. Doğal, kendi sesinle.'],
- ['Hâkim','Son kararı size bırakıyoruz. Shakespeare ırkçı bir oyun mu yazdı, yoksa ırkçılığı anlatan bir oyun mu? (dur) Mahkeme kapanmıştır. Teşekkür ederiz.','Yavaş ve samimi. Sorudan sonra üç saniye bekle, sonra gülümse.']]]];
+ ['Hâkim','Son kararı size bırakıyoruz. Shakespeare ırkçı bir oyun mu yazdı, yoksa ırkçılığı anlatan bir oyun mu? (dur) Mahkeme kapanmıştır. (tokmak) Teşekkür ederiz.','Yavaş ve samimi. Sorudan sonra üç saniye bekle, sonra gülümse.']]]];
 let who='Tümü';
 function drawScript(){
  $('tabs').innerHTML=['Tümü','Hâkim','Iago','Brabantio','Othello'].map(r=>`<button data-do="role" data-r="${r}" aria-pressed="${r==who}">${r}</button>`).join('')+'<button data-do="close">Oyuna dön</button>';
@@ -2704,7 +2757,9 @@ const ACT={next,back,skip,buzz:e=>buzz(+e.dataset.i),answer:e=>answer(+e.dataset
  restart(){push();stop();st=blank();net.clear();draw()},
  lobby:()=>lobby(true),lclose:()=>lobby(false),newroom(){net.make()},manual(){push();st.man=true;draw()},
 
- mute(){mute=!mute;$('mu').textContent=mute?'Ses kapalı':'Ses açık';$('mu').setAttribute('aria-pressed',mute)},
+ mute(){mute=!mute;$('mu').textContent=mute?'Ses kapalı':'Ses açık';$('mu').setAttribute('aria-pressed',mute);wake();master.gain.value=mute?0:.9},
+ music(){musicOn=!musicOn;$('mz').textContent=musicOn?'Müzik açık':'Müzik kapalı';wake();music(theme())},
+ gavel(){snd.gavel(1)},
  full(){try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>{$('fs').textContent='Tarayıcıdan tam ekran yapın'})}catch{$('fs').hidden=true}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)ACT[b.dataset.do](b)});
 document.addEventListener('keydown',e=>{
@@ -2714,9 +2769,12 @@ document.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase(),c=cur();
  if(k=='arrowright'||k=='pagedown'||(k==' '&&e.target.tagName!='BUTTON')){e.preventDefault();next()}
  else if(k=='arrowleft'||k=='pageup'){e.preventDefault();back()}
+ else if(k=='g')snd.gavel(1);else if(k=='m')ACT.music();
  else if(k=='a')buzz(0);else if(k=='l')buzz(1);
  else if('1234'.includes(k)){const i=k-1;if(st.q){if(i<3)answer(i)}else if(c=='vote1'||c=='vote2')vote(i)}
 });
+for(const t of ['pointerdown','keydown'])addEventListener(t,()=>{wake();music(theme())},true);
+loop('court').then(()=>loop('vote')).catch(()=>{});
 addEventListener('hashchange',route);
 function boot(d){if(DB)try{net.room=sessionStorage.getItem('iago-oda')}catch{}let s=d?.st?d:null;if(!s)try{s=JSON.parse(sessionStorage.getItem('iago-5'))}catch{}if(s?.st?.ver==5&&SC[s.st.s]){st=s.st;hist=s.hist||[]}draw();route()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,hist:hist.slice(-40)}));
