@@ -42,8 +42,9 @@ const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>
 let id=get('iago-id');if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);set('iago-id',id)}
 let oda='',yer='',d=null,shown='',fail=0,busy=false,warn='';
 const url=p=>`${DB}/oda/${oda}${p}.json`;
-async function req(p,o={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);try{const r=await fetch(url(p),{...o,signal:c.signal,cache:'no-store'});if(!r.ok)throw Object.assign(new Error(r.status),{status:r.status});return await r.json()}finally{clearTimeout(t)}}
+async function req(p,o={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),4500);try{const r=await fetch(url(p),{...o,signal:c.signal,cache:'no-store'});if(!r.ok)throw Object.assign(new Error(r.status),{status:r.status});return await r.json()}finally{clearTimeout(t)}}
 const put=(p,v)=>req(p,{method:'PUT',body:JSON.stringify(v)});
+let wt=0;const say=t=>{warn=t;clearTimeout(wt);if(t)wt=setTimeout(()=>{warn='';note()},6000)};
 function note(){const e=$('msg');e.className=fail>2?'bad':'';e.textContent=fail>2?'Bağlantı koptu. İnternetinizi kontrol edin, sayfa kendiliğinden yeniden dener.':warn}
 function show(key,html){if(key==shown)return;shown=key;$('m').innerHTML=html;$('m').scrollTop=0}
 function draw(){
@@ -63,14 +64,14 @@ function draw(){
 }
 async function poll(){
  if(!DB||!oda||busy||document.hidden)return;busy=true;const o=oda;
- try{const r=await req('');if(o==oda){if(r===null){warn='Bu kodla açık bir oda yok.';oda='';d=null;shown=''}else{d=r;fail=0}}}catch{fail++}
+ try{const r=await req('');if(o==oda){if(r===null){say('Bu kodla açık bir oda yok.');oda='';d=null;shown=''}else{d=r;fail=0}}}catch{fail++}
  busy=false;draw();
 }
-function join(k){k=(k||'').replace(/\D/g,'');if(k.length!=4)return;oda=k;d=null;warn='';fail=0;yer=get('iago-yer-'+k)||'';draw();poll()}
+function join(k){k=(k||'').replace(/\D/g,'');if(k.length!=4)return;oda=k;d=null;say('');fail=0;yer=get('iago-yer-'+k)||'';draw();poll()}
 async function wait(){while(busy)await new Promise(r=>setTimeout(r,60));busy=true}
-async function take(y){await wait();try{await put('/yer/'+y,id);yer=y;set('iago-yer-'+oda,y);d={...d,yer:{...d.yer,[y]:id}};warn='';fail=0}catch(e){warn=e.status?'Bu yer az önce doldu, başka bir yer seçin.':'Gönderilemedi, yeniden deneyin.'}busy=false;draw();awake()}
-async function vote(n){await wait();const a=d.asama,k='oy'+a;try{await put(`/${k}/${yer}`,n);d={...d,[k]:{...d[k],[yer]:n}};warn='';fail=0;navigator.vibrate?.(40)}catch(e){warn=e.status?'Oylama kapandı.':'Oyunuz gitmedi, yeniden dokunun.'}busy=false;draw()}
-async function leave(){await wait();try{await req('/yer/'+yer,{method:'DELETE'});set('iago-yer-'+oda,null);const s={...d.yer};delete s[yer];d={...d,yer:s};yer=''}catch{warn='Olmadı, yeniden deneyin.'}busy=false;draw()}
+async function take(y){await wait();try{await put('/yer/'+y,id);yer=y;set('iago-yer-'+oda,y);d={...d,yer:{...d.yer,[y]:id}};say('');fail=0}catch(e){say(e.status?'Bu yer az önce doldu, başka bir yer seçin.':'Gönderilemedi, yeniden deneyin.')}busy=false;draw();awake()}
+async function vote(n){await wait();const a=d.asama,k='oy'+a;try{await put(`/${k}/${yer}`,n);d={...d,[k]:{...d[k],[yer]:n}};say('');fail=0;navigator.vibrate?.(40)}catch(e){say(e.status?'Oylama kapandı.':'Oyunuz gitmedi, yeniden dokunun.')}busy=false;draw()}
+async function leave(){await wait();try{await req('/yer/'+yer,{method:'DELETE'});set('iago-yer-'+oda,null);const s={...d.yer};delete s[yer];d={...d,yer:s};yer=''}catch{say('Olmadı, yeniden deneyin.')}busy=false;draw()}
 async function awake(){try{await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.y)take(b.dataset.y);else if(b.dataset.o)vote(+b.dataset.o);else if(b.id=='gir')join($('kod').value);else if(b.id=='birak')leave()});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='kod')join(e.target.value)});

@@ -98,10 +98,10 @@ button:focus-visible{outline:4px solid var(--moon);outline-offset:3px}
 .a{background:var(--gold)}.b{background:var(--water)}
 .clock{display:flex;align-items:center;gap:1em}.clock b{font:400 clamp(48px,6vw,110px)/1 'Young Serif',Georgia,serif;min-width:1.2em;text-align:center}.clock div{flex:1;height:clamp(18px,2vw,34px);background:var(--deep);border-radius:6px;overflow:hidden}.clock span{display:block;height:100%;width:100%}
 .found{background:var(--red);color:#fff;padding:.9em 1.1em;border-radius:6px;display:grid;gap:.35em;animation:up .35s}@keyframes up{from{opacity:0;transform:translateY(18px)}}
-.card{background:var(--wall);padding:1em;border-radius:6px;min-height:6.2em;display:flex;flex-direction:column;justify-content:center;gap:.4em}.card.shut{background:var(--deep);color:#7fa0a2;align-items:center;font:400 2em/1 'Young Serif',Georgia,serif}.card.new{animation:up .35s}.card.hot{background:var(--red);color:#fff}.card.a,.card.b{color:var(--deep)}.g2 .card,.low .card{min-height:0}.low .card{justify-content:flex-start}.card.lit{background:var(--moon);color:var(--deep)}.card.a{background:var(--gold)}.card.b{background:var(--water)}
+.card{background:var(--wall);padding:1em;border-radius:6px;min-height:6.2em;display:flex;flex-direction:column;justify-content:center;gap:.4em}.card.shut{background:var(--deep);color:#7fa0a2;align-items:center;font:400 2em/1 'Young Serif',Georgia,serif}.g4 .card.shut{min-height:3.1em}.opt i{flex:none}.card.new{animation:up .35s}.card.hot{background:var(--red);color:#fff}.card.a,.card.b{color:var(--deep)}.g2 .card,.low .card{min-height:0}.low .card{justify-content:flex-start}.card.lit{background:var(--moon);color:var(--deep)}.card.a{background:var(--gold)}.card.b{background:var(--water)}
 .sus{background:var(--wall);text-align:left;padding:1em;display:flex;flex-direction:column;gap:.45em}.sus strong{font:400 clamp(38px,4.4vw,80px)/1 'Young Serif',Georgia,serif;color:var(--gold)}.sus.pick{background:var(--moon);color:var(--deep)}.sus.pick strong{color:var(--red)}
 .trail{display:grid;gap:clamp(8px,1vw,18px);grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}.trail .card{min-height:0}
-@media(min-width:900px){.trail .card:nth-child(2){margin-top:2.2em}.trail .card:nth-child(3){margin-top:4.4em}.trail .card:nth-child(4){margin-top:6.6em}}
+@media(min-width:900px){.trail .card:nth-child(2){margin-top:2.2em}.trail .card:nth-child(3){margin-top:4.4em}.trail .card:nth-child(4){margin-top:6.6em}.trail .card.shut:nth-child(2){margin-top:1.1em}.trail .card.shut:nth-child(3){margin-top:2.2em}.trail .card.shut:nth-child(4){margin-top:3.3em}}
 .note{color:var(--soft)}
 @media(max-width:760px){.title{max-width:none;justify-content:flex-start}.g3,.g4,.trail{grid-template-columns:repeat(2,minmax(0,1fr))}.g3.opts{grid-template-columns:minmax(0,1fr)}#stage{justify-content:flex-start}}
 </style>
@@ -139,10 +139,10 @@ body:not(.play) #bar .g{display:none}
 .kim{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(18px,3vw,56px);align-items:center}.foto{position:relative;height:clamp(190px,40vh,480px);border-radius:14px;overflow:hidden;background:var(--gold);color:var(--deep);display:flex;flex-direction:column;justify-content:center;align-items:center}.foto h3{margin-bottom:.4em;font-size:1.7em}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.kim .col{display:grid;gap:.6em}.kim ul{margin:0;padding-left:1.1em;display:grid;gap:.35em}@media(max-width:760px){.kim{grid-template-columns:minmax(0,1fr)}}.kim{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,56px);align-items:center}.foto{position:relative;height:clamp(220px,50vh,640px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--gold);color:var(--deep);display:flex;flex-direction:column;justify-content:center;align-items:center}.foto h3{margin-bottom:.3em}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.kim .col{display:grid;gap:.9em;font-size:1.2em}.kim ul{margin:0;padding-left:1.1em;display:grid;gap:.55em}@media(max-width:760px){.kim{grid-template-columns:minmax(0,1fr)}}.card .was{opacity:.68}.fk .card{min-height:0;padding:.55em .9em;gap:.15em}.card.shut.v{color:var(--gold)}.card.shut.k{color:var(--water)}.fk .card.shut{font-size:1.4em;min-height:3.4em}
 #lobby{position:fixed;inset:0;z-index:4;background:var(--moon);color:var(--deep);overflow-y:auto;color-scheme:light;padding:clamp(16px,2.6vw,48px) max(4vw,16px)}
 #lobby .in{max-width:1500px;margin:auto;min-height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,70px);align-items:center}#qr svg{display:block;width:100%;max-height:74vh}
-#lobby .col{display:grid;gap:clamp(12px,1.7vw,30px)}#lobby .code{font:400 clamp(56px,8vw,150px)/1 'Young Serif',Georgia,serif;letter-spacing:.08em;color:#8f2023}#lobby .seats{grid-template-columns:repeat(3,minmax(0,1fr))}#lobby .seat{background:#dfe5d9;color:#48605f}#lobby .seat.on.v{background:var(--gold);color:var(--deep)}#lobby .seat.on.k{background:var(--water);color:var(--deep)}#lobby .plain{background:#dfe5d9;color:var(--deep);font-size:max(15px,.7em)}#lnote{font-size:max(15px,.72em);overflow-wrap:anywhere}
+#lobby .col{display:grid;gap:clamp(12px,1.7vw,30px)}#lobby .code{font:400 clamp(56px,8vw,150px)/1 'Young Serif',Georgia,serif;letter-spacing:.08em;color:#8f2023}#lobby .seats{grid-template-columns:repeat(3,minmax(0,1fr))}#lobby .seat{background:#dfe5d9;color:#48605f}#lobby .seat.on.v{background:var(--gold);color:var(--deep)}#lobby .seat.on.k{background:var(--water);color:var(--deep)}#lobby .plain{background:#dfe5d9;color:var(--deep);font-size:max(15px,.7em)}#lnote,#lhint{font-size:max(15px,.72em);overflow-wrap:anywhere}#lhint{color:#48605f}#lobby button.seat{font-size:inherit}
 @media(max-width:760px){#lobby .in{grid-template-columns:minmax(0,1fr)}#qr svg{max-height:42vh}.seats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-<section id="lobby" hidden aria-label="Jürileri bağla"><div class="in"><div id="qr"></div><div class="col"><h2>Jüriler, telefonla katılın</h2><p class="code" id="lcode">····</p><p id="lnote"></p><div class="seats" id="lseats"></div><div class="row"><button class="go" data-do="lclose">Oyuna dön</button><button class="plain" data-do="newroom">Yeni oda aç</button></div></div></div></section>
+<section id="lobby" hidden aria-label="Jürileri bağla"><div class="in"><div id="qr"></div><div class="col"><h2>Jüriler, telefonla katılın</h2><p class="code" id="lcode">····</p><p id="lnote"></p><div class="seats" id="lseats"></div><p id="lhint">Telefonu takılan jürinin yerini boşaltmak için kutusuna dokunun.</p><div class="row"><button class="go" data-do="lclose">Oyuna dön</button><button class="plain" data-do="newroom">Yeni oda aç</button></div></div></div></section>
 <section id="script" hidden aria-label="Konuşma metni"><div class="in">
 <h2>Konuşma metni</h2>
 <p lang="tr">Adınıza dokunun, sizin replikleriniz öne çıksın. Buradaki adım numarası, oyunun altında yazan adım numarasıyla aynıdır. Repliğin üstündeki renkli satır, onu hangi duyguyla söyleyeceğinizi anlatır. Renkli ve italik satırlarla parantez içleri okunmaz.</p>
@@ -2496,15 +2496,15 @@ const PIECE={
   for(let i=0;i<4;i++){const t=s+i*4;strings(x,o,HZ.D2,t,4.4,.07);strings(x,o,HZ.A2,t,4.4,.04);strings(x,o,i%2?HZ.Eb5:HZ.D5,t,4,.008);strings(x,o,i==3?HZ.Bb3:HZ.A3,t,4,.02)}
   for(let i=0;i<16;i++){timp(x,o,50,s+i,.16);timp(x,o,46,s+i+.28,.1);wood(x,o,s+i+.5,i%2?900:1150,.045)}}}
 };
-async function render(k){const R=32000,p=PIECE[k],L=p.len*R,x=new OfflineAudioContext(2,L+R*3,R),o=room(x,x.destination,.32);p.play(x,o,0);const full=await x.startRendering(),b=new AudioBuffer({numberOfChannels:2,length:L,sampleRate:R});for(let c=0;c<2;c++){const d=full.getChannelData(c),e=d.slice(0,L);for(let i=L;i<d.length;i++)e[i-L]+=d[i];b.copyToChannel(e,c)}return b}
-const loop=k=>loops[k]??=render(k);
+async function render(k,R=32000){const p=PIECE[k],L=p.len*R,x=new OfflineAudioContext(2,L+R*3,R),o=room(x,x.destination,.32);p.play(x,o,0);const full=await x.startRendering(),b=new AudioBuffer({numberOfChannels:2,length:L,sampleRate:R});for(let c=0;c<2;c++){const d=full.getChannelData(c),e=d.slice(0,L);for(let i=L;i<d.length;i++)e[i-L]+=d[i];b.copyToChannel(e,c)}return b}
+const loop=k=>loops[k]??=render(k).catch(()=>render(k,44100));
 
 function wake(){if(!ac){ac=new AudioContext();const c=ac.createDynamicsCompressor();c.threshold.value=-10;c.ratio.value=6;master=ac.createGain();master.gain.value=mute?0:.9;master.connect(c).connect(ac.destination);hall=room(ac,master,.3)}if(ac.state!='running')ac.resume().catch(()=>{})}
 function fade(m,to,s){const g=m.g.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(to,t+s)}
 async function music(k){
  if(!musicOn)k='';if(k==playing||!ac)return;playing=k;
  if(mus){const m=mus;mus=null;fade(m,0,1.6);setTimeout(()=>{try{m.s.stop()}catch{}},1800)}
- if(!k)return;const b=await loop(k);if(playing!=k||mus)return;
+ if(!k)return;let b;try{b=await loop(k)}catch{return}if(playing!=k||mus)return;
  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g).connect(master);s.start();mus={s,g};fade(mus,PIECE[k].vol,k=='court'?2.5:1.2);
 }
 /* music plays only where nobody has to speak over it for long */
@@ -2530,9 +2530,10 @@ function save(){try{sessionStorage.setItem('iago-7',JSON.stringify({st,hist:hist
 const push=()=>{hist.push(JSON.stringify(st))};
 function stop(){clearInterval(tick);tick=null}
 function point(i){st.sc[i]++;const e=$(['ta','tb','ti'][i]);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
-function go(){st.s++;if(cur()=='fark'&&!st.o2)st.s++;st.k=0;st.q=Q[cur()]?newQ():null;if(cur()=='rules')st.t0=Date.now()}
+function go(){shownAt=Date.now();st.s++;if(cur()=='fark'&&!st.o2)st.s++;st.k=0;st.q=Q[cur()]?newQ():null;if(cur()=='rules')st.t0=Date.now()}
+let lastNext=0,shownAt=0;
 function next(){
- const c=cur(),q=st.q;
+ const c=cur(),q=st.q,now=Date.now();if(now-lastNext<300||(q&&!q.done&&now-shownAt<1500))return;lastNext=now;
  if(isLive()&&(c=='vote1'||c=='vote2')){if(!count(c))return;push();st[c=='vote1'?'o1':'o2']={...votes(c)};st[c=='vote1'?'v1':'v2']=top1(votes(c));go();snd.gavel();draw();return}
  if(q&&q.turn>=0)return;
  if((c=='vote1'&&st.v1<0)||(c=='vote2'&&st.v2<0)||c=='kim')return;
@@ -2552,12 +2553,12 @@ function answer(i){
  else{if(i>=0)q.wrong.push(i);q.tried.push(t);point(2);snd.bad();if(q.tried.length>1)q.done=true;else q.turn=1-t}
  draw();
 }
-function vote(i){if(isLive())return;push();st[cur()=='vote1'?'v1':'v2']=i;snd.gavel();draw()}
+function vote(i){if(isLive())return;push();st.man=true;st[cur()=='vote1'?'v1':'v2']=i;snd.gavel();draw()}
 function startClock(){stop();left=10;const paint=()=>{const n=$('cn'),b=$('cb');if(n){n.textContent=left;b.style.width=left*10+'%'}};paint();tick=setInterval(()=>{left--;paint();if(left<=0)answer(-1);else if(left<=5)snd.tick()},1000)}
 
 /* live jury: phones write votes to the room, the board polls it */
 const net={room:null,d:null,fail:0,busy:false,sent:-1,
- async req(p,o={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);try{const r=await fetch(`${DB}/oda/${net.room}${p}.json`,{...o,signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}},
+ async req(p,o={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),4500);try{const r=await fetch(`${DB}/oda/${net.room}${p}.json`,{...o,signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}},
  async make(){
   net.d=null;net.sent=-1;$('lnote').textContent='Oda açılıyor…';
   try{for(let i=0;i<8;i++){net.room=String(1000+Math.floor(Math.random()*9000));if(await net.req('')===null)break}
@@ -2572,9 +2573,10 @@ const joined=()=>YER.filter(y=>net.d?.yer?.[y]);
 const isLive=()=>!!DB&&!st.man&&joined().length>0;
 const votes=c=>net.d?.[c=='vote1'?'oy1':'oy2']||{},count=c=>Object.keys(votes(c)).length;
 const top1=o=>{const n=[0,0,0,0];Object.values(o).forEach(v=>n[v-1]++);return n.indexOf(Math.max(...n))};
-const voters=()=>YER.filter(y=>st.o1?.[y]||st.o2?.[y]);
+const oy=n=>({...st['o'+n],...(st['o'+n]?net.d?.['oy'+n]:null)});
+const voters=()=>{const a=oy(1),b=oy(2);return YER.filter(y=>a[y]||b[y])};
 function paintLive(){
- if(!$('lobby').hidden)$('lseats').innerHTML=YER.map(y=>`<div class="seat ${y[0]}${net.d?.yer?.[y]?' on':''}">${yad(y)}</div>`).join('');
+ if(!$('lobby').hidden){const h=YER.map(y=>net.d?.yer?.[y]?`<button class="seat ${y[0]} on" data-do="free" data-y="${y}" title="Yeri boşalt">${yad(y)}</button>`:`<div class="seat ${y[0]}">${yad(y)}</div>`).join('');if($('lseats').dataset.h!=h){$('lseats').innerHTML=h;$('lseats').dataset.h=h}}
  const c=cur(),e=$('seats');if(!e||!isLive())return;
  const v=votes(c),n=count(c),j=joined().length;
  e.innerHTML=YER.map(y=>`<div class="seat ${y[0]}${v[y]?' on':''}">${yad(y)}</div>`).join('');
@@ -2593,7 +2595,7 @@ const voteView=(h,v,extra)=>isLive()?`<h2>${h}</h2><div class="g4 live">${SUS.ma
 function qView(id){
  const d=Q[id],q=st.q;let foot='';
  if(q.done)foot=`<div class="found"><h3>${d.ref}</h3><p>${d.why}</p>${q.by>=0?`<p><b>${TEAM[q.by]} 1 puan aldı.${d.ev?` Bulunan kanıt: ${d.ev.toLocaleLowerCase('tr')}.`:''}</b></p>`:'<p><b>Puan Iago’nun.</b></p>'}</div>`;
- else if(q.turn>=0)foot=`<div><h3>${q.tried.length?'Çalma hakkı! ':''}${TEAM[q.turn]}, cevabınız?</h3><div class="clock"><b id="cn">10</b><div><span id="cb" class="${'ab'[q.turn]}"></span></div></div></div>`;
+ else if(q.turn>=0)foot=`<div><h3>${q.tried.length?'Sıra size geçti! ':''}${TEAM[q.turn]}, cevabınız?</h3><div class="clock"><b id="cn">10</b><div><span id="cb" class="${'ab'[q.turn]}"></span></div></div></div>`;
  else foot=`<p>Bilen elini kaldırıp <b lang="en">“the Moor”</b> diye bağırsın.</p><div class="g2">${TEAM.map((t,i)=>`<button class="buzz ${'ab'[i]}" data-do="buzz" data-i="${i}">${t} önce bağırdı<small>klavyede ${'AL'[i]}</small></button>`).join('')}</div>`;
  return `<h3>${d.head}</h3>${d.text?`<p class="q big" lang="en">${d.text}</p>`:''}<div class="${d.text?'g3 opts':'g3 opts'}">${d.opts.map((o,i)=>`<button class="opt${q.done&&i==d.ok?' yes':q.wrong.includes(i)?' no':''}" data-do="answer" data-i="${i}" ${q.turn<0||q.wrong.includes(i)?'disabled':''}><i>${i+1}</i><span>${o}</span></button>`).join('')}</div>${foot}`;
 }
@@ -2601,13 +2603,13 @@ const V={
  title:()=>`<h1>Iago’yu Yen</h1><p>İki takım, tek kötü adam. <i>Othello</i>’da saklanan ırkçılığı, Iago onu kullanmadan önce bulun.</p><div class="row"><button class="go" data-do="next">Duruşmayı başlat</button><button class="ghost" data-do="script">Konuşma metni</button>${DB?'<button class="ghost" data-do="lobby">Jürileri bağla</button>':''}</div>`,
  rules:()=>`<h2>Oyun nasıl oynanır?</h2><p><b>Amaç:</b> Othello, Iago’nun yalanlarına inanıp karısı Desdemona’yı öldürdü. Altı jüri var: üçü <b>Venedik</b>, üçü <b>Kıbrıs</b>. Bu ölümün arkasındaki ırkçılığı, Iago’ya puan kaptırmadan bulun.</p><div class="g3 low"><div class="card"><h3>Önce tahmin</h3><p>Kanıtları görmeden en sorumlu kişiyi seçersiniz.</p></div><div class="card"><h3>Sonra kanıt</h3><p>Bir canlandırma ve dört soru var. Bilen, gizli parolayı bağırır.</p></div><div class="card"><h3>En sonda karar</h3><p>Aynı oylamayı yeniden yaparsınız.</p></div></div><div class="g2"><div class="card lit"><p><b>Doğru cevap:</b> takımınıza 1 puan.</p></div><div class="card hot"><p><b>Yanlış cevap:</b> Iago’ya 1 puan, sıra diğer takıma.</p></div></div>`,
  vote1:()=>voteView('Desdemona’nın ölümünden en çok kim sorumlu?',st.v1,`<p>${st.v1<0?'Othello, Iago’nun yalanlarına inanıp karısını öldürdü. Şimdilik sadece tahmin edin: <b>1, 2, 3 ya da 4 parmak kaldırın.</b>':`Tahmininiz kaydedildi. Oyunun sonunda aynı soruyu yeniden soracağız.`}</p>`),
- suitor:()=>`<h2>Kızınızla evlenmesine izin verir misiniz?</h2><p>Herkes ayağa kalksın. <b>Evet diyorsanız ayakta kalın, hayır diyorsanız oturun.</b></p><div class="g4">${FACTS.map((f,i)=>i<st.k?`<div class="card${i==st.k-1?' new':''}"><h3>${f}</h3></div>`:'<div class="card shut">?</div>').join('')}</div>${st.k>4?'<div class="found"><p>Son bilgi: Komşular onun adını kullanmıyor. Ona şöyle diyorlar:</p><h2 lang="en">“the Moor”</h2><p>Adam aynı adam. Brabantio onu evinde ağırladı ama kızına layık görmedi. <b>Bulunan kanıt: aile.</b></p></div>':`<div class="card shut" style="min-height:3.4em">${st.k>3?'Son bilgi':'?'}</div>`}`,
+ suitor:()=>`<h2>Kızınızla evlenmesine izin verir misiniz?</h2><p>Herkes ayağa kalksın. <b>Evet diyorsanız ayakta kalın, hayır diyorsanız oturun.</b></p><div class="g4">${FACTS.map((f,i)=>i<st.k?`<div class="card${i==st.k-1?' new':''}"><h3>${f}</h3></div>`:'<div class="card shut">?</div>').join('')}</div>${st.k>4?'<div class="found"><p>Son bilgi: Komşular onun adını kullanmıyor. Ona şöyle diyorlar:</p><h2 lang="en">“the Moor”</h2><p>Adam aynı adam. Brabantio onu evinde ağırladı ama kızına layık görmedi. <b>Bulunan kanıt: aile.</b></p></div>':`<div class="card shut" style="min-height:1.9em">${st.k>3?'Son bilgi':'?'}</div>`}`,
  pass:()=>`<p>Gizli parolanız:</p><h2 lang="en" style="font-size:clamp(56px,10vw,190px)">“the Moor”</h2><div class="g3"><div class="card"><h3>Elinizi kaldırın</h3><p>Hangi takımdan olduğunuz görülsün.</p></div><div class="card"><h3>Parolayı bağırın</h3><p>İlk bağıran takım cevap verir.</p></div><div class="card"><h3>10 saniye</h3><p>Cevabı bu sürede söyleyin.</p></div></div>`,
  mirror:()=>`<h2 style="font-size:clamp(36px,5.6vw,104px)">${st.bz?`Bu oyunda en az ${st.bz} kez “the Moor” diye bağırdınız.`:'Bu oyunda parolanız “the Moor” idi.'}</h2>${st.k?'<div class="found"><h2>Onun bir adı var: Othello.</h2><p>Kötü niyetiniz yoktu, kural öyleydi. Bu dil de böyle yayılıyor.</p></div>':''}`,
  q1:()=>qView('q1'),q2:()=>qView('q2'),q3:()=>qView('q3'),lie:()=>qView('lie'),
  trail:()=>`<h2>Hakaret nasıl yayılıyor?</h2><div class="trail">${TRAIL.map((t,i)=>i<st.k?`<div class="card${i==3?' hot':''}${i==st.k-1?' new':''}"><h3>${t[0]}</h3><p>${t[1]}</p><p class="q" lang="en">${t[2]}</p><p>${t[3]}</p></div>`:'<div class="card shut">?</div>').join('')}</div>${st.k>3?'<h3>Iago’nun en güçlü silahı, toplumun zaten inandığı şey.</h3>':''}`,
  vote2:()=>voteView('Aynı soru: en çok kim sorumlu?',st.v2,st.v2<0?`<p>Artık kanıtları gördünüz. <b>Parmaklarınızı yeniden kaldırın.</b></p>`:`<div class="found"><h3>${st.v1==st.v2?`Jürinin kararı değişmedi: ${SUS[st.v2][0]}`:`Jüri fikrini değiştirdi. Önce ${SUS[st.v1][0]}, şimdi ${SUS[st.v2][0]}.`}</h3><p>Irkçılık bu trajediyi açıklar ama cinayeti mazur göstermez.</p></div>`),
- fark:()=>{const V=voters(),done=st.k>=V.length,both=V.filter(y=>st.o1?.[y]&&st.o2?.[y]),ch=both.filter(y=>st.o1[y]!=st.o2[y]).length,nm=n=>n?SUS[n-1][0]:'yok';return `<h2>Kim fikrini değiştirdi?</h2><div class="g3 fk">${V.map((y,i)=>i<st.k?`<div class="card ${y[0]=='v'?'a':'b'}${i==st.k-1?' new':''}"><p><b>${yad(y)}</b></p><h3 class="was">Önce ${nm(st.o1?.[y])}</h3><h3>${st.o1?.[y]&&st.o1[y]==st.o2?.[y]?'Aynı kaldı':'Şimdi '+nm(st.o2?.[y])}</h3></div>`:`<div class="card shut ${y[0]}">${yad(y)}</div>`).join('')}</div>${done?`<div class="found"><h3>${both.length?(ch?`${both.length} jüriden ${ch} tanesi fikrini değiştirdi.`:'Kimse fikrini değiştirmedi.'):'Oylar açıldı.'}</h3><p>Irkçılık bu trajediyi açıklar ama cinayeti mazur göstermez.</p></div>`:''}`},
+ fark:()=>{const o1=oy(1),o2=oy(2),V=voters(),done=st.k>=V.length,both=V.filter(y=>o1[y]&&o2[y]),ch=both.filter(y=>o1[y]!=o2[y]).length,nm=n=>n?SUS[n-1][0]:'yok';return `<h2>Kim fikrini değiştirdi?</h2><div class="g3 fk">${V.map((y,i)=>i<st.k?`<div class="card ${y[0]=='v'?'a':'b'}${i==st.k-1?' new':''}"><p><b>${yad(y)}</b></p><h3 class="was">Önce ${nm(o1[y])}</h3><h3>${o1[y]&&o1[y]==o2[y]?'Aynı kaldı':'Şimdi '+nm(o2[y])}</h3></div>`:`<div class="card shut ${y[0]}">${yad(y)}</div>`).join('')}</div>${done?`<div class="found"><h3>${both.length?(ch?`${both.length} jüriden ${ch}’${['','i','si','ü','ü','i','sı'][ch]} fikrini değiştirdi.`:'Kimse fikrini değiştirmedi.'):'Oylar açıldı.'}</h3><p>Irkçılık bu trajediyi açıklar ama cinayeti mazur göstermez.</p></div>`:''}`},
  end:()=>{const[a,b,i]=st.sc,m=Math.max(a,b);const h=i>m?'Iago kazandı':i==m?'Iago berabere kurtuldu':a==b?'İki takım da Iago’yu yendi':`${TEAM[a>b?0:1]} Iago’yu yendi`;const p=i>=m?'Oyunda da böyle başarıyor: kimse zamanında fark etmiyor.':'Toplumun duymak istemediğini siz duydunuz.';return`<h2 style="font-size:clamp(40px,7vw,130px)">${h}</h2><div class="g3"><div class="card a"><h2>${a}</h2><p><b>Venedik</b></p></div><div class="card b"><h2>${b}</h2><p><b>Kıbrıs</b></p></div><div class="card hot"><h2>${i}</h2><p><b>Iago</b></p></div></div><p>${p}</p>`},
  ask:()=>`<h2 style="font-size:clamp(38px,6.4vw,120px)">Irkçı bir oyun mu, ırkçılığı anlatan bir oyun mu?</h2><p style="max-width:44em">Oyuncu Hugh Quarshie 1998’de, bu rolün ırkçı kalıpları doğruymuş gibi gösterebileceği konusunda uyardı. 2015’te ise Royal Shakespeare Company’de Othello’yu kendisi oynadı.</p><p class="note" style="font-size:max(14px,.72em)">Oyun metni: Project Gutenberg, Othello. Hugh Quarshie, Second Thoughts about Othello. RSC yapımı, yönetmen Iqbal Khan, 2015.</p>`,
  kim:()=>`<h2>Hugh Quarshie kimdir?</h2><div class="kim"><div class="foto"><p>1998</p><h3>Yazdı</h3><p>2015</p><h3>Oynadı</h3><img src="quarshie.jpg" alt="Hugh Quarshie" onerror="this.remove()"></div><div class="col"><h3>Gana doğumlu Britanyalı oyuncu</h3><ul><li>Oxford Üniversitesi’nde okudu.</li><li>Royal Shakespeare Company’de çalıştı.</li><li>2015’te Othello’yu canlandırdı.</li></ul></div></div>`
@@ -2619,8 +2621,10 @@ function draw(){
  $('nx').hidden=c=='kim';$('sk').hidden=!(q&&!q.done&&q.turn<0&&!q.tried.length);$('nx').disabled=(q&&q.turn>=0)||(c=='vote1'&&st.v1<0)||(c=='vote2'&&st.v2<0);$('ju').hidden=!DB||!st.s;
  $('nx').textContent=q&&!q.done&&q.turn<0?(q.tried.length?'Cevabı aç':'Bilen yok: cevabı aç'):c=='mirror'&&st.k<1?'Devamını aç':st.k<mx(c)?'Kart aç':'İleri';
  if(q&&q.turn>=0)startClock();else stop();
- music(theme());paintLive();net.phase();save();clock();
+ fit();music(theme());paintLive();net.phase();save();clock();
 }
+function fit(){const c=[...stage.children];c.forEach(e=>e.style.zoom='');if(innerWidth<=760)return;for(let z=.95;z>=.55&&stage.scrollHeight>stage.clientHeight+1;z-=.05)c.forEach(e=>e.style.zoom=z)}
+addEventListener('resize',()=>fit());
 let endT=0;function clock(){if(!st.t0){$('tm').textContent='';return}const s=Math.min(5999,Math.floor(((cur()=='kim'?endT||=Date.now():(endT=0,Date.now()))-st.t0)/1000));$('tm').textContent=`Adım ${st.s+1}, süre ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
 const clk=setInterval(clock,1000);
 
@@ -2654,8 +2658,8 @@ const LINES=[
  ['Hâkim','Şimdilik sadece içinizden geleni söyleyin. Bu ölümden en çok kim sorumlu? Bir: Othello, çünkü onu öldürdü. İki: Iago, çünkü yalan söyledi. Üç: Desdemona’nın babası Brabantio, çünkü “seni de aldatır” dedi. Dört: Toplum, çünkü Othello’yu hiç kendinden saymadı. Jüri, telefonunuzdan birini seçin. Kimseye göstermeyin.','Sakin ve net. İsimler arasında küçük bir ara ver, son cümlede sesini alçalt.'],
  [D,'Altı jüri telefonundan seçer.',S],
  [D,'Telefonlar çalışmazsa “Telefonsuz oyla”ya basın. Parmak kaldırtıp en çok kalkan sayıya dokunun.',N],
- ['Hâkim','Oylarınız bende saklı. Seçiminizi aklınızda tutun. Aynı soruyu bir daha soracağım.','Merak uyandırarak, hafif gizemli.'],
- [D,'İleri.',T]]],
+ ['Hâkim','Oylarınız bende saklı. Seçiminizi aklınızda tutun. Aynı soruyu bir daha soracağım.','Merak uyandırarak, hafif gizemli. Altı kutu da renklenince söyle.'],
+ [D,'Bu konuşma bitince “Oylamayı kapat”. Oylama kapanır ve damat adayı ekranı açılır.',T]]],
 ['Damat adayı','60 saniye','Sınıfa küçük bir tuzak kurmak. Neredeyse herkes “evet” der, sonra tek bir kelime eklenir. Yarışma sorusu değildir, puanı yok.',[
  [D,'Dört kapalı kart görünür.',E],
  ['Hâkim','Herkes ayağa kalksın. Bir dakikalığına hepiniz anne babasınız. Bir adam geldi, kızınızla evlenmek istiyor. Evet diyorsanız ayakta kalın, hayır diyorsanız oturun.','Neşeli ve sıcak, oyun başlatır gibi.'],
@@ -2762,19 +2766,19 @@ function setHash(h){try{location.hash=h}catch{}setTimeout(()=>{if((location.hash
 
 const ACT={next,back,skip,buzz:e=>buzz(+e.dataset.i),answer:e=>answer(+e.dataset.i),vote:e=>vote(+e.dataset.i),script:()=>setHash('script'),close:()=>setHash('game'),role:e=>{who=e.dataset.r;drawScript()},
  restart(){push();stop();st=blank();net.clear();draw()},
- lobby:()=>lobby(true),lclose:()=>lobby(false),newroom(){net.make()},manual(){push();st.man=true;draw()},
+ lobby:()=>lobby(true),lclose:()=>lobby(false),newroom(){net.make()},async free(e){try{await net.req('/yer/'+e.dataset.y,{method:'DELETE'})}catch{}net.poll()},manual(){push();st.man=true;draw()},
 
  mute(){mute=!mute;$('mu').textContent=mute?'Ses kapalı':'Ses açık';$('mu').setAttribute('aria-pressed',mute);wake();master.gain.value=mute?0:.9},
  music(){musicOn=!musicOn;$('mz').textContent=musicOn?'Müzik açık':'Müzik kapalı';wake();music(theme())},
  gavel(){snd.gavel(1)},
  full(){try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>{$('fs').textContent='Tarayıcıdan tam ekran yapın'})}catch{$('fs').hidden=true}}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)ACT[b.dataset.do](b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled){if(e.detail)b.blur();ACT[b.dataset.do](b)}});
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
  if(!$('lobby').hidden){if(e.key=='Escape')lobby(false);return}
  if(!$('script').hidden){if(e.key=='Escape')setHash('game');return}
  const k=e.key.toLowerCase(),c=cur();
- if(k=='arrowright'||k=='pagedown'||(k==' '&&e.target.tagName!='BUTTON')){e.preventDefault();next()}
+ if(k=='arrowright'||k=='pagedown'||((k==' '||k=='enter')&&e.target.tagName!='BUTTON')){e.preventDefault();next()}
  else if(k=='arrowleft'||k=='pageup'){e.preventDefault();back()}
  else if(k=='g')snd.gavel(1);else if(k=='m')ACT.music();
  else if(k=='a')buzz(0);else if(k=='l')buzz(1);
