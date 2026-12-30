@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Iago’yu Yen, sayaç</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Public+Sans:wght@400..700&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#071d23;--wall:#23616b;--moon:#f5eedb;--gold:#f4c95d;--water:#8fd6e8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(#081f27,#124650) fixed #0c2b33;color:var(--moon);font:17px/1.45 'Public Sans',Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:28px 16px 48px;display:grid;gap:22px}
+h1,h2,b.n{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:38px}h2{font-size:24px}p{margin:0}
+.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.k div{background:var(--wall);border-radius:10px;padding:16px}.k div:first-child{background:var(--gold);color:var(--deep)}b.n{display:block;font-size:48px}
+.g{display:grid;grid-template-columns:86px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:4px 0}.g i{display:block;height:22px;border-radius:5px;background:var(--water);min-width:3px}.g span:last-child{text-align:right;font-weight:700}
+button{font:inherit;font-weight:700;color:var(--deep);background:var(--moon);border:0;border-radius:8px;min-height:46px;padding:0 18px;cursor:pointer;justify-self:start}button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+small{color:#bcd2d0;font-size:15px}
+@media(max-width:480px){.k{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Iago’yu Yen kaç kez açıldı?</h1>
+<p id="msg">Sayılar yükleniyor…</p>
+<section id="box" hidden style="display:grid;gap:22px">
+<div class="k"><div><b class="n" id="t"></b>oyun açılışı</div><div><b class="n" id="c"></b>farklı cihaz</div><div><b class="n" id="j"></b>jüri sayfası açılışı</div></div>
+<h2>Son 30 gün, oyun açılışları</h2><div id="d"></div>
+</section>
+<button id="me"></button>
+<small>Aynı sekmede sayfayı yenilemek yeniden sayılmaz. Sayaç kimin girdiğini tutmaz, yalnızca günlük toplamı yazar.</small>
+</main>
+<script>
+{
+const DB='https://iago-oyun-default-rtdb.europe-west1.firebasedatabase.app',$=i=>document.getElementById(i);
+const off=v=>{try{if(v!==undefined)v?localStorage.setItem('iago-sayma','1'):localStorage.removeItem('iago-sayma');return !!localStorage.getItem('iago-sayma')}catch{return false}};
+const me=()=>{$('me').textContent=off()?'Bu cihaz sayılmıyor. Yeniden say':'Bu cihazı sayma'};
+$('me').onclick=()=>{off(!off());me()};me();
+const fmt=new Intl.DateTimeFormat('tr',{day:'numeric',month:'short',timeZone:'UTC'});
+(async()=>{
+ let r;try{r=await fetch(DB+'/sayac.json',{cache:'no-store'})}catch{$('msg').textContent='Bağlantı kurulamadı. İnternetinizi kontrol edip sayfayı yenileyin.';return}
+ if(!r.ok){$('msg').textContent='Sayaç henüz açılmadı: Firebase’de yeni kuralların yayınlanması gerekiyor.';return}
+ const all=Object.entries(await r.json()||{}).sort(),sum=k=>all.reduce((a,[,v])=>a+(v[k]||0),0);
+ if(!all.length){$('msg').textContent='Sayaç çalışıyor, henüz kimse sayılmadı.';return}
+ $('msg').textContent=`${fmt.format(new Date(all[0][0]))} tarihinden bugüne.`;$('t').textContent=sum('oyun');$('c').textContent=sum('cihaz');$('j').textContent=sum('juri');
+ const last=all.slice(-30).reverse(),m=Math.max(1,...last.map(([,v])=>v.oyun||0));
+ $('d').innerHTML=last.map(([k,v])=>`<div class="g"><span>${fmt.format(new Date(k))}</span><i style="width:${(v.oyun||0)/m*100}%"></i><span>${+v.oyun||0}</span></div>`).join('');$('box').hidden=false;
+})();
+}
+</script>
+</body>
+</html>

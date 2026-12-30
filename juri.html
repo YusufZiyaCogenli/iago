@@ -81,5 +81,10 @@ draw();join(location.hash.slice(1));
 const clk=setInterval(poll,1200);
 }
 </script>
+<script>
+/* anonymous visit counter: one daily total, no personal data */
+{const DB='https://iago-oyun-default-rtdb.europe-west1.firebasedatabase.app',inc=async k=>{const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());try{return (await fetch(`${DB}/sayac/${d}/${k}.json`,{method:'PUT',body:'{".sv":{"increment":1}}',keepalive:true})).ok}catch{return false}};
+(async()=>{try{if(!DB||!location.protocol.startsWith('http')||localStorage.getItem('iago-sayma')||sessionStorage.getItem('iago-s-juri'))return;if(!await inc('juri'))return;sessionStorage.setItem('iago-s-juri','1');if(!localStorage.getItem('iago-cihaz')&&await inc('cihaz'))localStorage.setItem('iago-cihaz','1')}catch{}})()}
+</script>
 </body>
 </html>
